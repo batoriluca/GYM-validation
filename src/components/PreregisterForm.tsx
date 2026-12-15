@@ -5,7 +5,9 @@ import styles from './PreregisterForm.module.css'
 import ValidationQuiz from './ValidationQuiz'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { ROLE_VALUES } from '@/i18n/translations'
-import { IconMail, IconUser, IconPin } from '@/components/Icons'
+import { IconMail, IconPin } from '@/components/Icons'
+import { GlyphTile } from '@/components/FeatureGlyphs'
+import { ROLE_GLYPHS } from '@/components/RoleGlyphs'
 import { supabase } from '@/lib/supabaseClient'
 import { track } from '@vercel/analytics'
 
@@ -23,7 +25,7 @@ function getSource(): string {
 export default function PreregisterForm({ id }: { id?: string }) {
   const { t } = useLanguage()
   const [email, setEmail] = useState('')
-  const [role, setRole] = useState('')
+  const [roles, setRoles] = useState<string[]>([])
   const [city, setCity] = useState('')
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
@@ -49,7 +51,7 @@ export default function PreregisterForm({ id }: { id?: string }) {
     } else if (!EMAIL_REGEX.test(email.trim())) {
       errors.email = t.form.errorEmailInvalid
     }
-    if (!role) {
+    if (roles.length === 0) {
       errors.role = t.form.errorRoleRequired
     }
     if (!consent) {
@@ -57,6 +59,11 @@ export default function PreregisterForm({ id }: { id?: string }) {
     }
     setFieldErrors(errors)
     return Object.keys(errors).length === 0
+  }
+
+  const toggleRole = (value: string) => {
+    setRoles((prev) => (prev.includes(value) ? prev.filter((r) => r !== value) : [...prev, value]))
+    setFieldErrors((prev) => ({ ...prev, role: undefined }))
   }
 
   const handleSubmit = async (e: FormEvent) => {
@@ -67,8 +74,10 @@ export default function PreregisterForm({ id }: { id?: string }) {
     setStatus('loading')
 
     const payload = {
-      email: email.trim(),
-      role,
+      email: email.trim().toLowerCase(),
+      // `role` keeps the first pick for older exports; `roles` has them all.
+      role: roles[0],
+      roles,
       city: city.trim() || null,
       source: getSource(),
       // Always true here (validate() blocks submission without it); stored so
@@ -80,11 +89,17 @@ export default function PreregisterForm({ id }: { id?: string }) {
       const { error } = await supabase.from('preregistrations').insert(payload)
 
       if (!error) {
-        track('waitlist_signup', { role, has_city: Boolean(payload.city), source: payload.source })
+        track('waitlist_signup', { roles: roles.join(','), roles_count: roles.length, has_city: Boolean(payload.city), source: payload.source })
         setProgress(100)
         await new Promise((resolve) => setTimeout(resolve, 250))
         setStatus('idle')
         setStage('quiz')
+      } else if (error.code === '23505') {
+        // Unique index on the email (supabase/preregistrations_unique_email.sql):
+        // this address is already on the list.
+        track('waitlist_signup_error', { reason: 'duplicate' })
+        setFieldErrors({ email: t.form.errorEmailExists })
+        setStatus('idle')
       } else {
         track('waitlist_signup_error', { reason: 'supabase' })
         setStatus('error')
@@ -137,47 +152,57 @@ export default function PreregisterForm({ id }: { id?: string }) {
         {fieldErrors.email ? <p className={styles.fieldError}>{fieldErrors.email}</p> : null}
       </div>
 
-      <div className={styles.row}>
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="pg-role">
-            {t.form.roleLabel}
-          </label>
-          <div className={styles.inputWrap}>
-            <IconUser className={styles.inputIcon} />
-            <select
-              id="pg-role"
-              className={styles.input}
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              disabled={status === 'loading'}
-            >
-              <option value="">{t.form.rolePlaceholder}</option>
-              {ROLE_VALUES.map((r) => (
-                <option key={r} value={r}>
-                  {t.form.roleLabels[r]}
-                </option>
-              ))}
-            </select>
-          </div>
-          {fieldErrors.role ? <p className={styles.fieldError}>{fieldErrors.role}</p> : null}
+      <fieldset className={styles.fieldset} aria-describedby={fieldErrors.role ? 'pg-role-error' : undefined}>
+        <legend className={styles.label}>
+          {t.form.roleLabel} <span className={styles.labelHint}>{t.form.roleHint}</span>
+        </legend>
+        <div className={styles.roleTiles}>
+          {ROLE_VALUES.map((r) => {
+            const selected = roles.includes(r)
+            return (
+              <label key={r} className={`${styles.roleTile} ${selected ? styles.roleTileOn : ''}`}>
+                <input
+                  type="checkbox"
+                  className={styles.roleTileInput}
+                  checked={selected}
+                  onChange={() => toggleRole(r)}
+                  disabled={status === 'loading'}
+                />
+                <span className={styles.roleTileGlyph}>
+                  <GlyphTile draw={ROLE_GLYPHS[r]} size="xl" />
+                </span>
+                <span className={styles.roleTileLabel}>{t.form.roleLabels[r]}</span>
+                <span className={styles.roleTileBadge} aria-hidden="true">
+                  <svg viewBox="0 0 12 10">
+                    <path d="M1.5 5.2L4.5 8L10.5 1.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </label>
+            )
+          })}
         </div>
+        {fieldErrors.role ? (
+          <p id="pg-role-error" className={styles.fieldError}>
+            {fieldErrors.role}
+          </p>
+        ) : null}
+      </fieldset>
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="pg-city">
-            {t.form.cityLabel}
-          </label>
-          <div className={styles.inputWrap}>
-            <IconPin className={styles.inputIcon} />
-            <input
-              id="pg-city"
-              type="text"
-              className={styles.input}
-              placeholder={t.form.cityPlaceholder}
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              disabled={status === 'loading'}
-            />
-          </div>
+      <div className={styles.fieldGroup}>
+        <label className={styles.label} htmlFor="pg-city">
+          {t.form.cityLabel}
+        </label>
+        <div className={styles.inputWrap}>
+          <IconPin className={styles.inputIcon} />
+          <input
+            id="pg-city"
+            type="text"
+            className={styles.input}
+            placeholder={t.form.cityPlaceholder}
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            disabled={status === 'loading'}
+          />
         </div>
       </div>
 

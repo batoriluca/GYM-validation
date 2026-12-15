@@ -4,7 +4,7 @@ import { useLanguage } from '@/i18n/LanguageContext'
 import { LANGUAGES, type Language } from '@/i18n/translations'
 import styles from './LanguageSwitcher.module.css'
 
-const LABELS: Record<Language, string> = { en: 'EN', ro: 'RO', it: 'IT' }
+const LABELS: Record<Language, string> = { en: 'EN', ro: 'RO', it: 'IT', de: 'DE' }
 
 export default function LanguageSwitcher() {
   const { lang, setLang } = useLanguage()

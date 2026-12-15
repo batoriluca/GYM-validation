@@ -278,4 +278,89 @@ export const PRIVACY: Record<Language, PrivacyContent> = {
       },
     ],
   },
+
+  de: {
+    title: 'Datenschutzerklärung',
+    updatedLabel: 'Zuletzt aktualisiert',
+    intro:
+      'Diese Erklärung beschreibt, welche Daten wir erheben, wenn du dich für den Early Access zu GrowYourMusic anmeldest, warum, und was du dagegen tun kannst. Sie gilt nur für diese Vorregistrierungsseite. Die Plattform selbst bekommt zum Start eine eigene Datenschutzerklärung.',
+    sections: [
+      {
+        title: 'Wer wir sind',
+        paragraphs: [
+          `GrowYourMusic wird betrieben von ${c.name} (CUI ${c.cui}), ${c.address} („wir“). Wir sind der Verantwortliche für die hier beschriebenen Daten. Du erreichst uns unter ${c.email}.`,
+        ],
+      },
+      {
+        title: 'Was wir erheben',
+        items: [
+          'Deine E-Mail-Adresse, die gewählte Rolle und deine Stadt, falls du sie angibst.',
+          'Deine Einwilligung, die Start-E-Mail zu erhalten, und den Zeitpunkt, zu dem du sie gegeben hast.',
+          'Den Sichtbarkeits-Boost, der dir als frühes Mitglied zusteht (Anzahl der Tage).',
+          'Deine Antworten auf die optionalen Fragen nach der Anmeldung, verknüpft mit deiner E-Mail.',
+          'Woher du kamst, falls der verwendete Link eine Kampagnenkennung hatte (zum Beispiel utm_source=instagram).',
+          'Anonyme, zusammengefasste Besuchsstatistiken (aufgerufene Seiten, Klicks auf Buttons), ohne Cookies und ohne Möglichkeit, dich zu identifizieren.',
+        ],
+      },
+      {
+        title: 'Wofür wir sie nutzen',
+        items: [
+          'Um dir zu schreiben, wenn GrowYourMusic startet, und deinen Sichtbarkeits-Boost als frühes Mitglied anzuwenden.',
+          'Um anhand deiner Rolle, Stadt und Antworten zu verstehen, für wen die Plattform ist und was wir zuerst bauen sollten.',
+          'Um zu sehen, über welche Kanäle Menschen auf die Seite kommen.',
+        ],
+        paragraphs: [
+          'Rechtsgrundlage ist deine Einwilligung, die du durch das Ankreuzen des Kästchens im Formular gibst. Wir verkaufen deine Daten nicht und schicken dir außer der Start-E-Mail kein Marketing, es sei denn, du stimmst dem gesondert zu.',
+        ],
+      },
+      {
+        title: 'Was du uns angeben musst',
+        paragraphs: [
+          'Für die Anmeldung brauchst du deine E-Mail-Adresse, deine Rolle und deine Einwilligung zur Start-E-Mail. Ohne sie können wir dich nicht auf die Liste setzen oder dir zum Start schreiben. Die Stadt und die Fragen nach der Anmeldung sind optional: Wenn du sie überspringst, ändert sich nichts an deiner Anmeldung oder deinem Sichtbarkeits-Boost.',
+        ],
+      },
+      {
+        title: 'Automatisierte Entscheidungen',
+        paragraphs: [
+          'Wir treffen keine Entscheidungen über dich, die ausschließlich auf automatisierter Verarbeitung beruhen, und erstellen keine Profile, die dir gegenüber rechtliche Wirkung entfalten oder dich in ähnlicher Weise erheblich beeinträchtigen. Dein Sichtbarkeits-Boost hängt nur davon ab, wann du dich angemeldet hast.',
+        ],
+      },
+      {
+        title: 'Wer sie für uns verarbeitet',
+        paragraphs: [
+          'Deine Anmeldung wird bei Supabase, unserem Datenbankanbieter, auf Servern in der Europäischen Union (Irland) gespeichert. Die Seite wird von Vercel gehostet, das auch die cookiefreien Besuchsstatistiken bereitstellt. Für die Start-E-Mail nutzen wir einen E-Mail-Versanddienst. Diese Anbieter handeln nur nach unseren Weisungen. Vercel hat seinen Sitz in den USA; werden Daten außerhalb des Europäischen Wirtschaftsraums übermittelt, ist die Übermittlung durch die Standardvertragsklauseln der Europäischen Kommission abgesichert.',
+        ],
+      },
+      {
+        title: 'Wie lange wir sie speichern',
+        paragraphs: [
+          'Wir speichern deine Anmeldung, bis du uns bittest, sie zu löschen, höchstens aber 12 Monate nach dem Start der Plattform. Danach löschen wir sie oder behalten nur anonyme Gesamtzahlen.',
+        ],
+      },
+      {
+        title: 'Deine Rechte',
+        paragraphs: [
+          `Du kannst uns jederzeit bitten, deine Daten einzusehen, zu berichtigen oder zu löschen, ihre Nutzung einzuschränken oder ihr zu widersprechen, oder eine Kopie davon zu erhalten. Du kannst deine Einwilligung jederzeit widerrufen, über den Abmeldelink in unserer E-Mail oder per Nachricht an ${c.email}. Der Widerruf berührt nicht, was wir davor getan haben. Wenn du meinst, dass wir mit deinen Daten falsch umgegangen sind, kannst du dich bei der Datenschutzaufsichtsbehörde deines Landes beschweren; in Deutschland ist das die Landesdatenschutzbehörde deines Bundeslandes oder der Bundesbeauftragte für den Datenschutz und die Informationsfreiheit (bfdi.bund.de).`,
+        ],
+      },
+      {
+        title: 'Cookies',
+        paragraphs: [
+          'Diese Seite verwendet keine Cookies. Sie speichert die gewählte Sprache im lokalen Speicher deines Browsers, damit die Seite beim nächsten Mal in dieser Sprache öffnet.',
+        ],
+      },
+      {
+        title: 'Alter',
+        paragraphs: [
+          'Der Early Access richtet sich an Personen ab 16 Jahren. Wenn du jünger bist, frag bitte vor der Anmeldung ein Elternteil oder deinen Vormund.',
+        ],
+      },
+      {
+        title: 'Änderungen',
+        paragraphs: [
+          'Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben auf der Seite. Betrifft eine Änderung die Nutzung von Daten, die du uns bereits gegeben hast, schreiben wir dir vorher eine E-Mail.',
+        ],
+      },
+    ],
+  },
 }

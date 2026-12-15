@@ -278,3 +278,175 @@ select.input {
     flex-direction: column;
   }
 }
+
+/* Multi-select roles: toggle chips backed by real checkboxes. */
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.labelHint {
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+.roleTiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* One tile per role: the role's glyph on the raised glass tile (dimmed until
+   picked) over its name. Picked = lavender edge, a soft lilac wash from the
+   top, the glyph at full colour and a glass check badge. */
+.roleTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 6px 13px;
+  border-radius: var(--r-panel);
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--fg-2);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.24s ease,
+    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roleTile:hover {
+  transform: translateY(-2px);
+  color: var(--fg);
+}
+
+.roleTileGlyph {
+  --tile: 46px;
+  display: grid;
+  filter: saturate(0.35) brightness(0.8);
+  opacity: 0.7;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roleTile:hover .roleTileGlyph {
+  opacity: 0.9;
+}
+
+.roleTileLabel {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.roleTileBadge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  color: #fff;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.2s ease, scale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roleTileBadge svg {
+  width: 10px;
+  height: 9px;
+}
+
+.roleTileOn {
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(169, 157, 255, 0.18), rgba(169, 157, 255, 0) 70%),
+    var(--bg-2);
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 204, 255, 0.4),
+    0 0 26px -10px rgba(185, 176, 255, 0.55);
+  color: var(--fg);
+}
+
+.roleTileOn .roleTileGlyph {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.roleTileOn .roleTileBadge {
+  opacity: 1;
+  scale: 1;
+}
+
+.roleTile:has(.roleTileInput:focus-visible) {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+
+.roleTile:has(.roleTileInput:disabled) {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+/* Visually hidden native checkbox: keeps keyboard and screen reader use. */
+.roleTileInput {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* Phones: two columns, glyph beside the name. */
+@media (max-width: 520px) {
+  .roleTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roleTile {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 10px 12px;
+  }
+
+  .roleTileGlyph {
+    --tile: 36px;
+  }
+
+  .roleTileLabel {
+    padding-right: 14px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roleTile,
+  .roleTileGlyph,
+  .roleTileBadge {
+    transition: none;
+  }
+
+  .roleTile:hover,
+  .roleTileOn .roleTileGlyph {
+    transform: none;
+  }
+}

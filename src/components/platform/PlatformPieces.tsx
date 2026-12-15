@@ -308,7 +308,7 @@ type Step = { place: number; points: number; note: string; up?: boolean }
 function LeaderboardPiece() {
   const { t, lang } = useLanguage()
   const p = t.pieces
-  const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang === 'ro' ? 'ro-RO' : 'it-IT')
+  const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang === 'ro' ? 'ro-RO' : lang === 'de' ? 'de-DE' : 'it-IT')
   const steps: Step[] = [
     { place: 2, points: 1120, note: p.gapTo1, up: true },
     { place: 1, points: 1240, note: p.lead },

@@ -22,10 +22,11 @@ function getSource(): string {
   return params.get('utm_source') || 'direct'
 }
 
-export default function PreregisterForm({ id }: { id?: string }) {
-  const { t } = useLanguage()
+// `defaultRoles` pre-selects roles (canonical values), e.g. on /for/producers.
+export default function PreregisterForm({ id, defaultRoles = [] }: { id?: string; defaultRoles?: string[] }) {
+  const { t, href, lang } = useLanguage()
   const [email, setEmail] = useState('')
-  const [roles, setRoles] = useState<string[]>([])
+  const [roles, setRoles] = useState<string[]>(defaultRoles)
   const [city, setCity] = useState('')
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
@@ -89,7 +90,15 @@ export default function PreregisterForm({ id }: { id?: string }) {
       const { error } = await supabase.from('preregistrations').insert(payload)
 
       if (!error) {
-        track('waitlist_signup', { roles: roles.join(','), roles_count: roles.length, has_city: Boolean(payload.city), source: payload.source })
+        track('waitlist_signup', {
+          roles: roles.join(','),
+          roles_count: roles.length,
+          has_city: Boolean(payload.city),
+          source: payload.source,
+          // Which page (home, a role page) and language the signup came from.
+          page: window.location.pathname,
+          lang,
+        })
         setProgress(100)
         await new Promise((resolve) => setTimeout(resolve, 250))
         setStatus('idle')
@@ -232,7 +241,7 @@ export default function PreregisterForm({ id }: { id?: string }) {
 
       <p className={styles.privacyNote}>
         {t.form.privacyPre}{' '}
-        <a href="/privacy" target="_blank" rel="noopener">
+        <a href={href('/privacy')} target="_blank" rel="noopener">
           {t.form.privacyLink}
         </a>
         .

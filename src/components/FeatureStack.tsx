@@ -63,8 +63,11 @@ const smoothstep = (a: number, b: number, x: number) => {
 // in. Only MAX_PEEKING earlier cards stay visible; deeper ones fade out, so
 // the pile never grows. Reverse scroll replays it backwards, because the
 // value is read fresh from layout each frame (from the untransformed slots).
-export default function FeatureStack() {
+// `features` picks which landing.items to show, in order (the role pages
+// show a subset); by default all of them.
+export default function FeatureStack({ features }: { features?: number[] }) {
   const { t } = useLanguage()
+  const order = features ?? t.landing.items.map((_, index) => index)
   const slotRefs = useRef<(HTMLLIElement | null)[]>([])
   const cardRefs = useRef<(HTMLElement | null)[]>([])
 
@@ -120,54 +123,57 @@ export default function FeatureStack() {
 
   return (
     <ol className={styles.stack}>
-      {t.landing.items.map((item, index) => (
-        <li
-          key={index}
-          className={styles.slot}
-          style={{ '--i': index } as CSSProperties}
-          ref={(node) => {
-            slotRefs.current[index] = node
-          }}
-        >
-          <article
-            className={styles.card}
+      {order.map((index, position) => {
+        const item = t.landing.items[index]
+        return (
+          <li
+            key={index}
+            className={styles.slot}
+            style={{ '--i': position } as CSSProperties}
             ref={(node) => {
-              cardRefs.current[index] = node
+              slotRefs.current[position] = node
             }}
           >
-            <div className={styles.copy}>
-              <span className={styles.icon}>
-                <FeatureGlyph index={index} />
-              </span>
-              <h3 className={`${styles.title} glass-text`}>{item.title}</h3>
-              <p className={styles.text}>{item.text}</p>
-            </div>
-            <div className={styles.visual}>
-              {/* The brand wave line-art (el1.png, as in the join and closing
-                  sections), a different crop per card and mirrored on every
-                  other one, so the stages read as one continuous wave. */}
-              <Image
-                src="/img/el1.png"
-                alt=""
-                aria-hidden="true"
-                fill
-                sizes="(max-width: 900px) 260vw, 1400px"
-                className={styles.stageWave}
-                style={{ objectPosition: `${WAVE_CROPS[index % WAVE_CROPS.length]}% 50%` }}
-                data-flip={index % 2 === 1 ? 'true' : 'false'}
-              />
-              {(() => {
-                const Piece = PLATFORM_PIECES[index]
-                return Piece ? (
-                  <Fit>
-                    <Piece />
-                  </Fit>
-                ) : null
-              })()}
-            </div>
-          </article>
-        </li>
-      ))}
+            <article
+              className={styles.card}
+              ref={(node) => {
+                cardRefs.current[position] = node
+              }}
+            >
+              <div className={styles.copy}>
+                <span className={styles.icon}>
+                  <FeatureGlyph index={index} />
+                </span>
+                <h3 className={`${styles.title} glass-text`}>{item.title}</h3>
+                <p className={styles.text}>{item.text}</p>
+              </div>
+              <div className={styles.visual}>
+                {/* The brand wave line-art (el1.png, as in the join and closing
+                    sections), a different crop per card and mirrored on every
+                    other one, so the stages read as one continuous wave. */}
+                <Image
+                  src="/img/el1.png"
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="(max-width: 900px) 260vw, 1400px"
+                  className={styles.stageWave}
+                  style={{ objectPosition: `${WAVE_CROPS[index % WAVE_CROPS.length]}% 50%` }}
+                  data-flip={index % 2 === 1 ? 'true' : 'false'}
+                />
+                {(() => {
+                  const Piece = PLATFORM_PIECES[index]
+                  return Piece ? (
+                    <Fit>
+                      <Piece />
+                    </Fit>
+                  ) : null
+                })()}
+              </div>
+            </article>
+          </li>
+        )
+      })}
     </ol>
   )
 }

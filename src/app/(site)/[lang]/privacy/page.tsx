@@ -7,14 +7,14 @@ import { useLanguage } from '@/i18n/LanguageContext'
 import { PRIVACY, PRIVACY_UPDATED } from '@/i18n/privacy'
 
 export default function PrivacyPage() {
-  const { lang, t } = useLanguage()
+  const { lang, t, href } = useLanguage()
   const content = PRIVACY[lang]
   const updated = new Date(PRIVACY_UPDATED).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })
 
   return (
     <main className={styles.page}>
       <header className={styles.bar}>
-        <Link href="/" className={styles.back}>
+        <Link href={href('/')} className={styles.back}>
           ← {t.landing.privacyBack}
         </Link>
         <LanguageSwitcher />

@@ -1,6 +1,6 @@
-export type Language = 'en' | 'ro' | 'it' | 'de'
+import type { Language } from './languages'
 
-export const LANGUAGES: Language[] = ['en', 'ro', 'it', 'de']
+export { LANGUAGES, type Language } from './languages'
 
 // Canonical option values are kept stable (in Romanian) across both languages
 // so the Google Sheet backend (Code.gs) and existing rows stay consistent no

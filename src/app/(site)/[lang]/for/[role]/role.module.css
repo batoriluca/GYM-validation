@@ -1,0 +1,174 @@
+/* Role landing pages (/for/<role>). Built from the home page's pieces
+   (home.module.css: container, sections, join, CTA button, footer); this
+   file only adds what those pages need on top: a text hero, the FAQ and the
+   links to the other roles. Same tokens, no new colours or effects. */
+
+/* ---- Hero ---- */
+
+.hero {
+  padding: clamp(72px, 10vw, 128px) 0 clamp(64px, 8vw, 104px);
+  border-bottom: 1px solid var(--line);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--fg-3);
+}
+
+.crumbs a {
+  color: var(--fg-2);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 8px;
+  color: var(--fg-3);
+}
+
+.title {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(38px, 5.6vw, 68px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.045em !important;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 24px 0 36px;
+  max-width: 40rem;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+
+/* ---- Signup section: the home page's join block without the extra top
+   room it keeps for the hero's icon row (doubled class to win over it). ---- */
+
+.join.join {
+  padding-top: clamp(80px, 10vw, 128px);
+}
+
+/* ---- FAQ ---- */
+
+.faqList {
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--line);
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--fg);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqQuestion::-webkit-details-marker {
+  display: none;
+}
+
+.faqQuestion:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.faqChevron {
+  flex-shrink: 0;
+  width: 12px;
+  height: 8px;
+  color: var(--fg-3);
+  transition: transform 0.2s ease;
+}
+
+.faqItem[open] .faqChevron {
+  transform: rotate(180deg);
+}
+
+.faqAnswer {
+  margin: 0;
+  padding: 0 0 24px;
+  max-width: 44rem;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--fg-2);
+}
+
+/* ---- Other roles: a typeset list with hairline dividers ---- */
+
+.others {
+  padding: clamp(64px, 8vw, 104px) 0;
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.othersTitle {
+  margin: 0 0 24px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  letter-spacing: -0.03em !important;
+}
+
+.othersList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.othersList a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 16px 18px 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 17px;
+  color: var(--fg-2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.othersList a:hover {
+  color: var(--fg);
+}
+
+.othersArrow {
+  width: 16px;
+  height: 16px;
+  color: var(--fg-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqChevron {
+    transition: none;
+  }
+}

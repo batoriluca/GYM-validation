@@ -378,7 +378,7 @@ function PostPiece() {
       <article className={post.post}>
         <div className={post.media}>
           {/* eslint-disable-next-line @next/next/no-img-element -- the app renders post media with a plain img */}
-          <img src="/platform/post-studio.jpg" alt="" />
+          <img src="/platform/post-studio.webp" alt="" width={900} height={600} loading="lazy" decoding="async" />
         </div>
         <p className={post.text}>{p.postText}</p>
         <div className={post.actions}>

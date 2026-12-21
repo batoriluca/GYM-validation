@@ -68,7 +68,16 @@ function WaveBars({ bright }: { bright?: boolean }) {
   )
 }
 
-export default function Transport() {
+// `homeHref`: where the logo links. The home page scrolls to its own top;
+// other pages (role pages, guides) link back to the home page.
+// `signupHref`: where Sign up goes; pages without a form send it to one.
+export default function Transport({
+  homeHref,
+  signupHref = '#preregister-form',
+}: {
+  homeHref?: string
+  signupHref?: string
+}) {
   const { t } = useLanguage()
   const [progress, setProgress] = useState(0)
   const [isScrolling, setIsScrolling] = useState(false)
@@ -125,12 +134,12 @@ export default function Transport() {
   return (
     <header className={styles.transport}>
       <div className={styles.bar}>
-        <a className={styles.session} href="#top" aria-label="GrowYourMusic">
+        <a className={styles.session} href={homeHref ?? '#top'} aria-label="GrowYourMusic">
           <Image
             src="/img/gym-logo-glass.png"
             alt=""
-            width={800}
-            height={667}
+            width={55}
+            height={46}
             className={styles.mark}
             priority
           />
@@ -167,7 +176,7 @@ export default function Transport() {
           <LanguageSwitcher />
           <a
             className={styles.record}
-            href="#preregister-form"
+            href={signupHref}
             onClick={() => track('cta_click', { location: 'transport_record' })}
           >
             {t.nav.register}

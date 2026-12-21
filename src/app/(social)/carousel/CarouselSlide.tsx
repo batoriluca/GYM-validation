@@ -212,7 +212,7 @@ export default function CarouselSlide({ n }: { n: number }) {
   const slide = SLIDES[n]
   const big = slide.logo === 'big'
   return (
-    <LanguageProvider forceLang="it">
+    <LanguageProvider lang="it">
       <div className={styles.slide} data-slide={n}>
         <Background glows={slide.glows} />
         {slide.cards.map((card) => <Mounted key={card.key} card={card} />)}

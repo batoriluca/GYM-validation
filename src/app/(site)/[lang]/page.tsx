@@ -10,16 +10,11 @@ import Arrangement from '@/components/Arrangement'
 import { track } from '@vercel/analytics'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { PARTNERS } from '@/data/partners'
-import { IconArrowRight, IconInstagram, IconYoutube, IconTiktok } from '@/components/Icons'
+import { IconArrowRight } from '@/components/Icons'
 import { MockupThemeContext } from '@/components/PlatformMockups'
 import FeatureStack from '@/components/FeatureStack'
 import ScrollRail from '@/components/ScrollRail'
-
-const SOCIAL_LINKS = [
-  { href: 'https://www.instagram.com/growyourmusic.app/', label: 'Instagram', Icon: IconInstagram },
-  { href: 'https://www.youtube.com/channel/UC7WCSzZMpwCOn4BLiNf1aGQ', label: 'YouTube', Icon: IconYoutube },
-  { href: 'https://www.tiktok.com/@growyourmusic.app', label: 'TikTok', Icon: IconTiktok },
-]
+import SiteFooter from '@/components/SiteFooter'
 
 // One run of role pills per row, alternating direction at staggered speeds
 // so neighbouring rows never line up.
@@ -66,7 +61,7 @@ export default function Home() {
         ) : null}
 
         <section className={styles.join} id="preregister-form" aria-labelledby="join-title">
-          <Image src="/img/el1.png" alt="" aria-hidden="true" width={6750} height={1443} sizes="100vw" className={styles.joinWave} />
+          <Image src="/img/el1.png" alt="" aria-hidden="true" width={3840} height={821} sizes="100vw" className={styles.joinWave} />
           <div className={`${styles.container} ${styles.joinGrid}`}>
             <div className={styles.joinCopy}>
               <h2 id="join-title" className={`${styles.sectionTitle} glass-text`}>
@@ -148,7 +143,7 @@ export default function Home() {
         </section>
 
         <section className={styles.ctaBand} aria-labelledby="cta-title">
-          <Image src="/img/el1.png" alt="" aria-hidden="true" width={6750} height={1443} sizes="200vw" className={styles.ctaWave} />
+          <Image src="/img/el1.png" alt="" aria-hidden="true" width={3840} height={821} sizes="200vw" className={styles.ctaWave} />
           <div className={`${styles.container} ${styles.ctaInner}`}>
             <div>
               <h2 id="cta-title" className={`${styles.ctaTitle} glass-text`}>
@@ -168,42 +163,7 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className={styles.footer} id="contact">
-          <div className={`${styles.container} ${styles.footerGrid}`}>
-            <div className={styles.footerBrand}>
-              <Image src="/img/gym-logo-glass.png" alt="GrowYourMusic" width={800} height={667} className={styles.footerLogo} />
-              <p className={styles.footerBlurb}>{t.landing.heroSubtitle}</p>
-            </div>
-
-            <nav className={styles.footerCol} aria-label={t.landing.footerProduct}>
-              <span className={styles.footerHeading}>{t.landing.footerProduct}</span>
-              <a href="#features">{t.nav.features}</a>
-              <a href="#audience">{t.nav.audience}</a>
-              <a href="#preregister-form" onClick={() => track('cta_click', { location: 'footer_nav' })}>
-                {t.nav.register}
-              </a>
-            </nav>
-
-            <div className={styles.footerCol}>
-              <span className={styles.footerHeading}>{t.landing.footerContact}</span>
-              <a href="mailto:contact@growyourmusic.app">contact@growyourmusic.app</a>
-              <div className={styles.footerSocial}>
-                {SOCIAL_LINKS.map(({ href, label, Icon }) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
-                    <Icon />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className={`${styles.container} ${styles.footerBottom}`}>
-            <div className={styles.footerBottomInner}>
-              <p>{t.footer.copyright}</p>
-              <a href="/privacy">{t.landing.privacyLink}</a>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter onHome />
       </main>
     </MockupThemeContext.Provider>
   )

@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/i18n/LanguageContext'
-import { LANGUAGES, type Language } from '@/i18n/translations'
+import { LANGUAGES } from '@/i18n/translations'
 import { isLanguage, languageAlternates, localizedPath, OG_LOCALES } from '@/i18n/routing'
 import { SEO } from '@/i18n/seo'
 import GrainOverlay from '@/components/GrainOverlay'
@@ -61,38 +61,29 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   }
 }
 
-function structuredData(lang: Language) {
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: SITE_NAME,
-        url: SITE_URL,
-        logo: `${SITE_URL}/logo.png`,
-        email: CONTACT_EMAIL,
-        sameAs: SOCIAL_PROFILES,
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        name: SITE_NAME,
-        url: SITE_URL,
-        inLanguage: LANGUAGES,
-        publisher: { '@id': `${SITE_URL}/#organization` },
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${SITE_URL}${localizedPath(lang, '/')}#webpage`,
-        url: `${SITE_URL}${localizedPath(lang, '/')}`,
-        name: SEO[lang].title,
-        description: SEO[lang].description,
-        inLanguage: lang,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-    ],
-  }
+// Site-wide identity only. Each page adds its own page-level data (FAQPage,
+// Article, BreadcrumbList), so nothing here describes a single page.
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      email: CONTACT_EMAIL,
+      sameAs: SOCIAL_PROFILES,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: LANGUAGES,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
 }
 
 export default function SiteLayout({ children, params }: { children: React.ReactNode; params: Params }) {
@@ -104,7 +95,7 @@ export default function SiteLayout({ children, params }: { children: React.React
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(lang)) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
         <GrainOverlay />
         <LanguageProvider lang={lang} routed>

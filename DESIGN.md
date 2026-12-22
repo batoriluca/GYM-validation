@@ -153,3 +153,7 @@ Each feature card shows one real component from the GrowYourMusic app, not a scr
 ## Guides
 
 `/guides` and `/guides/<slug>` (all four languages, English slugs), Dec 2026. Article typography follows the privacy page (720px measure, sections on hairlines, flat `--fg-2` body, bulleted lists in `--brand-ink`), inside the site frame (`Transport`, `SiteFooter`; Sign up points to the home page form since guides have none). Each article ends with a panel linking to the relevant role pages. Content and editorial rules live in `src/i18n/guides.ts`: practical topics only (no legal topics), no figures we cannot source, signed by the GrowYourMusic team.
+
+## Link preview (Open Graph image)
+
+`src/app/(site)/[lang]/opengraph-image.tsx`, one 1200×630 image per language, chosen by the user in Dec 2026 from a set of mockups ("F1"). Flat `#0b0a14` ground; the hero headline (`hero.headline`, split into two balanced lines) in Geist 600 at 80–88px with -0.05em tracking, `growyourmusic.app` under it in `#b4aed1`; the 3D glass logo (`gym-logo-glass.png`) at 420px on the right, with no separate wordmark next to it (the logo already says the name); the el1 wave lines across the bottom, as behind the closing CTA band. Assets are in `src/assets/og/`; the file's header says how they were made.
